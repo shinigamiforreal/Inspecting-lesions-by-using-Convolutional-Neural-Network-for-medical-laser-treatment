@@ -42,8 +42,11 @@ class Detector(nn.Module):
                         x = nn.Linear(features=1024)
                         x = nn.Linear(features=1024)
                         x = nn.Linear(features=1024)
-
-
+                        x = nn.Linear(features=512)
+                        x = nn.Linear(features=256)
+                        x = nn.Linear(features=128)
+                        x = nn.Linear(features=10)
+                        x = nn.Linear(features=2)
                         return x
 
 
@@ -98,5 +101,8 @@ class Finder(nn.Module):
 
 detector = Dectector()
 finder = Finder()
+
+loss_fn_detector = nn.Crossentropy()
+loss_fn_finder = nn.KLDivLoss(reduction="mean")
 
 def main() :
